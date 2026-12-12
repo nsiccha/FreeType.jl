@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "prepared_at": "2026-12-12T21:39:34Z",
+  "line": {
+    "repo": "nsiccha/FreeType.jl",
+    "ref": "dogfood",
+    "sha": "7b31ce25e0517b16fc64a74f7d315e67a8514934"
+  },
+  "upstream": {
+    "repo": "JuliaGraphics/FreeType.jl",
+    "ref": "master",
+    "sha": "daf6bea0b5ea2d00468e01f5df87e71581d498c7"
+  },
+  "problems": [
+    {
+      "id": "cenum-1",
+      "title": "FreeType with CEnum 1",
+      "summary": "The CEnum bound in FreeType 4.1.1 excludes environments that require CEnum 1. The change retains the earlier supported versions.",
+      "role": "fix",
+      "upstream_refs": [
+        {
+          "url": "https://github.com/JuliaGraphics/FreeType.jl/pull/50",
+          "relation": "related"
+        }
+      ],
+      "draft": null,
+      "fix": {
+        "originals": [
+          "7b31ce25e0517b16fc64a74f7d315e67a8514934"
+        ],
+        "commits": []
+      },
+      "depends_on": [],
+      "requires": [],
+      "validation": [
+        {
+          "base": "7b31ce25e0517b16fc64a74f7d315e67a8514934",
+          "tests": [
+            "Pkg.precompile with strict=true",
+            "Load FreeType",
+            "Compare package tree with Manifest"
+          ],
+          "result": "passed",
+          "detail": "FreeType 4.1.1 loaded from the exact pinned tree on Linux x86_64. This check allows cache reuse. Tested with a patched Julia 1.10.12 build.",
+          "julia": "1.10.12"
+        },
+        {
+          "base": "7b31ce25e0517b16fc64a74f7d315e67a8514934",
+          "tests": [
+            "Pkg.precompile with strict=true",
+            "Load FreeType",
+            "Compare package tree with Manifest"
+          ],
+          "result": "passed",
+          "detail": "FreeType 4.1.1 loaded from the exact pinned tree on Linux x86_64. This check allows cache reuse. Repeated in the second graphics project. Tested with a patched Julia 1.10.12 build.",
+          "julia": "1.10.12"
+        }
+      ]
+    }
+  ]
+}
